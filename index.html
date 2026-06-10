@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>王春阳 — CV</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f14;
+    --surface: #13161e;
+    --border: #1e2330;
+    --accent: #4f8ef7;
+    --accent2: #a78bfa;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --tag-bg: #1a1f2e;
+    --spotlight: #f59e0b;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* Grid noise texture */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(79,142,247,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(79,142,247,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 60px 32px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── HEADER ── */
+  header {
+    margin-bottom: 56px;
+  }
+
+  .header-top {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .name-block h1 {
+    font-size: 48px;
+    font-weight: 600;
+    letter-spacing: -1.5px;
+    line-height: 1;
+    background: linear-gradient(135deg, #e2e8f0 0%, #94a3b8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .name-block .name-en {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+    margin-top: 6px;
+  }
+
+  .contacts {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 13px;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .contact-item:hover { color: var(--accent); }
+
+  .contact-item svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+  }
+
+  .header-divider {
+    height: 1px;
+    background: linear-gradient(90deg, var(--accent) 0%, var(--accent2) 40%, transparent 100%);
+    margin-top: 28px;
+    opacity: 0.4;
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    margin-bottom: 48px;
+  }
+
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ── EDUCATION ── */
+  .edu-item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 4px 16px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .edu-item:last-child { border-bottom: none; }
+
+  .edu-school {
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--text);
+  }
+
+  .edu-dept {
+    color: var(--muted);
+    font-size: 13px;
+    grid-column: 1;
+  }
+
+  .edu-note {
+    font-size: 13px;
+    color: var(--muted);
+    grid-column: 1;
+    margin-top: 2px;
+  }
+
+  .edu-year {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    grid-row: 1;
+    grid-column: 2;
+    white-space: nowrap;
+    padding-top: 3px;
+  }
+
+  /* ── RESEARCH / PROJECT CARDS ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px 24px;
+    margin-bottom: 16px;
+    transition: border-color 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .card:hover { border-color: rgba(79,142,247,0.3); }
+  .card:hover::before { opacity: 1; }
+
+  .card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+  }
+
+  .card-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.4;
+  }
+
+  .card-date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    white-space: nowrap;
+    padding-top: 3px;
+    flex-shrink: 0;
+  }
+
+  .card-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+
+  .badge-venue {
+    background: rgba(79,142,247,0.12);
+    color: var(--accent);
+    border: 1px solid rgba(79,142,247,0.2);
+  }
+
+  .badge-spotlight {
+    background: rgba(245,158,11,0.12);
+    color: var(--spotlight);
+    border: 1px solid rgba(245,158,11,0.25);
+  }
+
+  .badge-author {
+    background: rgba(167,139,250,0.1);
+    color: var(--accent2);
+    border: 1px solid rgba(167,139,250,0.2);
+  }
+
+  .badge-role {
+    background: rgba(100,116,139,0.12);
+    color: var(--muted);
+    border: 1px solid var(--border);
+  }
+
+  .bullet-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .bullet-list li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0 10px;
+    font-size: 13.5px;
+    color: #b0bec5;
+    line-height: 1.65;
+  }
+
+  .bullet-list li::before {
+    content: '▸';
+    color: var(--accent);
+    font-size: 10px;
+    margin-top: 5px;
+  }
+
+  .bullet-list li strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .highlight-num {
+    color: var(--accent);
+    font-weight: 600;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+  }
+
+  /* ── TECH STACK ── */
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+
+  .tag {
+    background: var(--tag-bg);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 3px 9px;
+    border-radius: 4px;
+    letter-spacing: 0.03em;
+  }
+
+  /* ── SKILLS ── */
+  .skills-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .skill-row {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 12px;
+    align-items: start;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .skill-row:last-child { border-bottom: none; }
+
+  .skill-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding-top: 2px;
+  }
+
+  .skill-value {
+    font-size: 13.5px;
+    color: #94a3b8;
+    line-height: 1.6;
+  }
+
+  /* ── AWARDS ── */
+  .award-item {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 8px 20px;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .award-item:last-child { border-bottom: none; }
+
+  .award-name { font-size: 14px; color: var(--text); }
+
+  .award-level {
+    font-size: 12px;
+    color: var(--spotlight);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .award-year {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .container { padding: 36px 20px 60px; }
+    .name-block h1 { font-size: 36px; }
+    .header-top { flex-direction: column; align-items: flex-start; }
+    .contacts { align-items: flex-start; }
+    .skill-row { grid-template-columns: 1fr; gap: 4px; }
+    .award-item { grid-template-columns: 1fr auto; }
+    .award-year { grid-column: 2; grid-row: 1; }
+    .award-level { grid-column: 1 / -1; }
+  }
+
+  @media print {
+    body { background: white; color: #1a1a2e; }
+    body::before { display: none; }
+    .card { border: 1px solid #e2e8f0; background: #fafafa; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-top">
+      <div class="name-block">
+        <h1>王春阳</h1>
+        <div class="name-en">// WANG CHUNYANG &nbsp;·&nbsp; M.Eng. Candidate @ BJTU</div>
+      </div>
+      <div class="contacts">
+        <a class="contact-item" href="tel:15371893150">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.01 1.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
+          153-7189-3150
+        </a>
+        <a class="contact-item" href="mailto:vvangchunyang@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          vvangchunyang@gmail.com
+        </a>
+        <a class="contact-item" href="https://github.com/Fly-Eyes" target="_blank">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+          github.com/Fly-Eyes
+        </a>
+      </div>
+    </div>
+    <div class="header-divider"></div>
+  </header>
+
+  <!-- EDUCATION -->
+  <section>
+    <div class="section-label">教育背景</div>
+
+    <div class="edu-item">
+      <div class="edu-school">北京交通大学</div>
+      <div class="edu-year">2024 – 2027</div>
+      <div class="edu-dept">信息与通信工程学院 · 信息科学研究所</div>
+      <div class="edu-note" style="color:#64748b">研究方向：3D 部件分割与生成、2D 编辑与生成</div>
+    </div>
+
+    <div class="edu-item">
+      <div class="edu-school">江苏大学</div>
+      <div class="edu-year">2020 – 2024</div>
+      <div class="edu-dept">计算机科学与工程学院</div>
+      <div class="edu-note">GPA 4.16 / 5 &nbsp;·&nbsp; 专业排名 <span class="highlight-num">1 / 72</span> &nbsp;·&nbsp; 多次获学业奖学金 &nbsp;·&nbsp; 保研至北京交通大学</div>
+    </div>
+  </section>
+
+  <!-- RESEARCH -->
+  <section>
+    <div class="section-label">科研经历</div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">PartClick: Click-Guided Interactive 3D Part Segmentation</div>
+        <div class="card-date">2025.08 – 2026.03</div>
+      </div>
+      <div class="card-meta">
+        <span class="badge badge-venue">IEEE ICME 2026</span>
+        <span class="badge badge-spotlight">★ Accept · Spotlight</span>
+        <span class="badge badge-author">第一作者</span>
+      </div>
+      <ul class="bullet-list">
+        <li><span><strong>研究动机：</strong>针对3D零件分割中现有方法推理耗时长、缺乏交互可控性、依赖大规模标注数据的核心痛点。</span></li>
+        <li><span><strong>交互式分割框架：</strong>提出端到端前向网络 PartClick，深度融合几何特征与用户点击交互信息。引入<strong>预分割机制</strong>，利用2D基础模型（SAM）生成粗粒度3D预掩码作为弱监督，解决小样本场景下初始分割性能不足的问题；设计 <strong>3D迭代训练策略（3DITS）</strong>，通过采样-投票机制模拟多轮用户交互反馈，实现任意精度的可控分割。</span></li>
+        <li><span><strong>实验结果：</strong>在 PartObjaverse-Tiny 基准上取得 <span class="highlight-num">mIoU 64.06%</span>，较次优方法提升 <span class="highlight-num">12.6%</span>；推理速度仅需约 <span class="highlight-num">6秒</span>，较 SAMPart3D 实现超 <span class="highlight-num">100×</span> 加速，支持毫秒级实时交互分割。</span></li>
+      </ul>
+      <div class="tags">
+        <span class="tag">PyTorch</span><span class="tag">PointTransformerV3</span><span class="tag">SAM</span><span class="tag">Interactive Segmentation</span><span class="tag">3D Point Cloud</span><span class="tag">LoRA</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section>
+    <div class="section-label">项目经历</div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">基于 LLM Agent 的 3D 场景语义数据集自动构建系统</div>
+        <div class="card-date">2026.03 – 2026.06</div>
+      </div>
+      <div class="card-meta">
+        <span class="badge badge-role">项目负责人 / 核心算法设计</span>
+      </div>
+      <ul class="bullet-list">
+        <li><span><strong>背景：</strong>针对3D零件分割任务中高质量语义标注数据匮乏、人工标注成本极高的痛点，设计自动化数据构建流水线。</span></li>
+        <li><span><strong>Agent 工作流设计：</strong>构建多阶段 LLM Agent Pipeline，部署 Qwen3-32B（vLLM 加速，并发96）驱动多个自动化 Agent 节点：① 标签生成 Agent，解析3D点云坐标系，自动提取位置、颜色、类别等结构化属性；② 描述生成 Agent，基于多维属性组合策略（5种 combo 类型）为每个零件生成多样化自然语言描述；③ 相对位置 Agent，自动推理零件间空间关系，生成相对位置描述语句。</span></li>
+        <li><span><strong>实验结果：</strong>Pipeline 全流程自动化运行，为 <span class="highlight-num">28,159</span> 个3D样本生成 <span class="highlight-num">461,066</span> 条语义描述及 <span class="highlight-num">105,613</span> 条相对位置描述，零人工干预，端到端耗时约 <span class="highlight-num">3小时</span>。</span></li>
+      </ul>
+      <div class="tags">
+        <span class="tag">Qwen3-32B</span><span class="tag">vLLM</span><span class="tag">LLM Agent</span><span class="tag">Agentic Workflow</span><span class="tag">Python</span><span class="tag">3D Point Cloud</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- AWARDS -->
+  <section>
+    <div class="section-label">获奖经历</div>
+    <div class="award-item">
+      <div class="award-name">中国蓝桥杯算法竞赛</div>
+      <div class="award-level">全国三等奖</div>
+      <div class="award-year">2023.6</div>
+    </div>
+    <div class="award-item">
+      <div class="award-name">北京交通大学 研究生一等学业奖学金</div>
+      <div class="award-level">一等奖学金</div>
+      <div class="award-year">2024–2025</div>
+    </div>
+    <div class="award-item">
+      <div class="award-name">北京交通大学 研究生一等学业奖学金</div>
+      <div class="award-level">一等奖学金</div>
+      <div class="award-year">2025–2026</div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section>
+    <div class="section-label">技术能力</div>
+    <div class="skills-grid">
+      <div class="skill-row">
+        <div class="skill-label">深度学习</div>
+        <div class="skill-value">PyTorch · HuggingFace · MMDetection3D · Open3D · Diffusers</div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-label">核心领域</div>
+        <div class="skill-value">3D 部件分割（Point Transformer / SAM）&nbsp;·&nbsp; LLM 应用（vLLM / Agent）&nbsp;·&nbsp; Diffusion Models</div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-label">英语水平</div>
+        <div class="skill-value">CET-6 / CET-4 &nbsp;·&nbsp; 具备优秀的英文学术论文阅读与写作能力</div>
+      </div>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>
