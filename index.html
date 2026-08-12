@@ -461,6 +461,26 @@
 
     <div class="card">
       <div class="card-header">
+        <div class="card-title">WordPart3D: Open-Ended Language Guidance for 3D Part Segmentation</div>
+        <div class="card-date">2026.03 – 2026.06</div>
+      </div>
+      <div class="card-meta">
+        <span class="badge badge-venue">AAAI 2027</span>
+        <span class="badge badge-role">Under Review</span>
+        <span class="badge badge-author">第一作者</span>
+      </div>
+      <ul class="bullet-list">
+        <li><span><strong>研究动机：</strong>现有3D部件分割主要依赖固定部件词表、模板化部件名称或人工点击，难以从包含多种语义因子的开放描述中稳定指定目标部件；同时，现有3D部件数据集缺乏与目标部件对齐的开放描述及语义因子监督。</span></li>
+        <li><span><strong>语言引导分割框架：</strong>构建四类语义因子接口（部件、颜色、空间、描述），训练阶段从3D标注提取语义线索并生成完整/部分语义因子组合；推理阶段使用 LLM parser-chain 解析开放描述，经 gated factor fusion 融合语义因子查询并与点特征匹配预测部件掩码；通过部分语义鲁棒训练（PSR）适应缺失语义因子。</span></li>
+        <li><span><strong>实验结果：</strong>在 3DCompat-Coarse 开放描述设置下取得 <span class="highlight-num">mIoU 83.15%</span>；去除显式部件名称后仍达到 <span class="highlight-num">80.52%</span>，验证了开放语义建模的有效性。</span></li>
+      </ul>
+      <div class="tags">
+        <span class="tag">3D Part Segmentation</span><span class="tag">Open-ended Language</span><span class="tag">LLM Parser Chain</span><span class="tag">Semantic Factors</span><span class="tag">Point Cloud</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
         <div class="card-title">PartClick: Click-Guided Interactive 3D Part Segmentation</div>
         <div class="card-date">2025.08 – 2026.03</div>
       </div>
@@ -486,19 +506,21 @@
 
     <div class="card">
       <div class="card-header">
-        <div class="card-title">基于 LLM Agent 的 3D 场景语义数据集自动构建系统</div>
-        <div class="card-date">2026.03 – 2026.06</div>
+        <div class="card-title">基于 Objaverse 的 3D 部件分割数据集自动构建</div>
+        <div class="card-date">2025 – 2026</div>
       </div>
       <div class="card-meta">
         <span class="badge badge-role">项目负责人 / 核心算法设计</span>
       </div>
       <ul class="bullet-list">
-        <li><span><strong>背景：</strong>针对3D零件分割任务中高质量语义标注数据匮乏、人工标注成本极高的痛点，设计自动化数据构建流水线。</span></li>
-        <li><span><strong>Agent 工作流设计：</strong>构建多阶段 LLM Agent Pipeline，部署 Qwen3-32B（vLLM 加速，并发96）驱动多个自动化 Agent 节点：① 标签生成 Agent，解析3D点云坐标系，自动提取位置、颜色、类别等结构化属性；② 描述生成 Agent，基于多维属性组合策略（5种 combo 类型）为每个零件生成多样化自然语言描述；③ 相对位置 Agent，自动推理零件间空间关系，生成相对位置描述语句。</span></li>
-        <li><span><strong>实验结果：</strong>Pipeline 全流程自动化运行，为 <span class="highlight-num">28,159</span> 个3D样本生成 <span class="highlight-num">461,066</span> 条语义描述及 <span class="highlight-num">105,613</span> 条相对位置描述，零人工干预，端到端耗时约 <span class="highlight-num">3小时</span>。</span></li>
+        <li><span><strong>背景：</strong>针对3D部件分割中高质量几何标签数据稀缺、人工标注成本高的问题，面向 Objaverse 设计端到端数据构建与训练验证流程。</span></li>
+        <li><span><strong>数据处理流水线：</strong>整理 <span class="highlight-num">11,422</span> 个 Objaverse GLB，使用32进程并行执行网格清理、顶点合并、连通分量分解和极小部件过滤，保留可用于部件级建模的候选结构。</span></li>
+        <li><span><strong>部件构造与质量控制：</strong>在 <span class="highlight-num">128³</span> 体素网格上建立部件邻接图，使用 Union-Find 将面积占比低于0.015的小部件与最大邻接部件合并，并按部件数量、主部件占比和小部件比例筛选，自动生成 face-level labels。</span></li>
+        <li><span><strong>数据规模与训练应用：</strong>流水线生成 <span class="highlight-num">7,114</span> 个有效模型（成功率62.3%）；在 P3-SAM 中进行15,000点采样、K=8点提示部件选择、法向量与坐标特征构造及数据增强，完成训练与评测。</span></li>
+        <li><span><strong>实验结果：</strong>对比不同构造策略与 PartObjaverse-Tiny，最优版本自定义分布距离 <span class="highlight-num">D=0.166</span>，验证数据构造策略对3D部件分割训练效果的影响。</span></li>
       </ul>
       <div class="tags">
-        <span class="tag">Qwen3-32B</span><span class="tag">vLLM</span><span class="tag">LLM Agent</span><span class="tag">Agentic Workflow</span><span class="tag">Python</span><span class="tag">3D Point Cloud</span>
+        <span class="tag">Objaverse</span><span class="tag">Trimesh</span><span class="tag">Union-Find</span><span class="tag">P3-SAM</span><span class="tag">Point Cloud</span><span class="tag">PyTorch</span>
       </div>
     </div>
   </section>
